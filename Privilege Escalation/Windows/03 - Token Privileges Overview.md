@@ -14,16 +14,16 @@ whoami /priv
 
 ## :LiMap: Privilege → exploit map
 
-| Privilege (Enabled) | What it grants | Go to |
-|---------------------|----------------|-------|
-| `SeImpersonatePrivilege` | Impersonate a token | **Potato** → [[00 - Which Potato to Use]] |
-| `SeAssignPrimaryTokenPrivilege` | Assign a primary token | **Potato** → [[00 - Which Potato to Use]] |
-| `SeDebugPrivilege` | Debug/read any process | Dump LSASS / inject → below |
-| `SeBackupPrivilege` | Read any file (bypass ACL) | Steal SAM/SYSTEM → below |
-| `SeRestorePrivilege` | Write any file (bypass ACL) | Overwrite SYSTEM binary → below |
-| `SeTakeOwnershipPrivilege` | Take ownership of objects | Own & replace a target → below |
-| `SeLoadDriverPrivilege` | Load a driver | Malicious driver (advanced) |
-| `SeManageVolumePrivilege` | Full volume access | Arbitrary file R/W |
+| Privilege (Enabled)             | What it grants              | Go to                                     |
+| ------------------------------- | --------------------------- | ----------------------------------------- |
+| `SeImpersonatePrivilege`        | Impersonate a token         | **Potato** → [[00 - Which Potato to Use]] |
+| `SeAssignPrimaryTokenPrivilege` | Assign a primary token      | **Potato** → [[00 - Which Potato to Use]] |
+| `SeDebugPrivilege`              | Debug/read any process      | Dump LSASS / inject → below               |
+| `SeBackupPrivilege`             | Read any file (bypass ACL)  | Steal SAM/SYSTEM → below                  |
+| `SeRestorePrivilege`            | Write any file (bypass ACL) | Overwrite SYSTEM binary → below           |
+| `SeTakeOwnershipPrivilege`      | Take ownership of objects   | Own & replace a target → below            |
+| `SeLoadDriverPrivilege`         | Load a driver               | Malicious driver (advanced)               |
+| `SeManageVolumePrivilege`       | Full volume access          | Arbitrary file R/W                        |
 
 > [!tip] **Enabled vs Disabled matters.** Many privileges show `Disabled` but can be enabled programmatically. Potato tools handle enabling `SeImpersonate` themselves. For the others, a present-but-disabled privilege is usually still usable by the exploit that needs it.
 

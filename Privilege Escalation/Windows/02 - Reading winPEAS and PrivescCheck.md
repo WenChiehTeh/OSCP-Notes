@@ -108,12 +108,14 @@ Invoke-PrivescCheck -Report PrivescCheck_report -Format TXT,HTML
 > - The **"CONFIG"** and **"HARDENING"** sections are usually informational — skip unless a path depends on them.
 
 ## :LiRepeat: Suggested triage workflow
+
 1. Run **PrivescCheck** first for a clean severity-sorted list.
 2. Cross-check its high findings against the category notes above.
 3. If nothing pops, run targeted **winPEAS** modules (`servicesinfo`, `windowscreds`) for depth.
 4. Still stuck → manual enumeration ([[01 - Windows Enumeration Methodology]]) and kernel suggester last.
 
 ## :LiLibrary: References
+
 - PEASS-ng (winPEAS/linPEAS): `https://github.com/peass-ng/PEASS-ng`
 - PrivescCheck (itm4n): `https://github.com/itm4n/PrivescCheck`
 - PowerUp (quick PS checks): `https://github.com/PowerShellMafia/PowerSploit`

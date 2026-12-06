@@ -11,44 +11,63 @@ Every box starts here: find the open ports and what's running on them. **Thoroug
 
 ## :LiListOrdered: The OSCP scanning sequence
 
-### 1. Fast all-ports scan (find what's open)
-```bash
-:: Fast TCP scan of all 65535 ports
-nmap -p- --min-rate 1000 -T4 <TARGET> -oN nmap/allports.txt
+### 1. Fast All-ports Scan
 
-:: even faster discovery with masscan (then verify with nmap)
-:: masscan -p1-65535 <TARGET> --rate=1000 -e tun0
+Scan all 65535 ports to see which services are open first
+
+```bash
+nmap -p- --min-rate 1000 -T4 $TARGET -oN nmap/allports.txt
 ```
 
-### 2. Service/version + default scripts on the open ports
+### 2. Aggressive Scan on Active Services
+
 ```bash
 :: take the open ports from step 1, e.g. 21,22,80,445
-nmap -p 21,22,80,445 -sV -sC -oN nmap/services.txt <TARGET>
+nmap -p 21,22,80,445 -sV -sC -oN nmap/services.txt $TARGET
 ```
+
 - `-sV` → version detection (**critical** — versions drive exploits)
 - `-sC` → default NSE scripts (safe enum)
 - `-oN` / `-oA` → save output (always save!)
 
-### 3. UDP scan (don't skip — SNMP/DNS/TFTP live here)
+### 3. UDP Scan
+
 ```bash
 nmap -sU --top-ports 100 -oN nmap/udp.txt <TARGET>
-
-:: common UDP of interest: 53 (DNS), 69 (TFTP), 161 (SNMP), 123 (NTP), 500 (IKE)
 ```
 
-### 4. Targeted deep scans as needed
+Common UDP services of interest: 
+- 53 (DNS)
+- 69 (TFTP)
+- 161 (SNMP)
+- 123 (NTP)
+- 500 (IKE)
+### 4. Targeted Deep Scans
+
 ```bash
-:: aggressive (OS + traceroute + scripts) — noisier
-nmap -A -p <ports> <TARGET>
+:: Vuln scripts
+nmap -p <ports> --script "vuln" <TARGET>
 
-:: specific NSE category
-nmap -p 445 --script smb-enum-shares,smb-os-discovery <TARGET>
+:: SMB (445)
+nmap -p445 --script smb-vuln-ms17-010 <IP>
 
-:: vuln scripts
-nmap -p 445 --script "vuln" <TARGET>
+:: FTP (21)
+nmap -p21 --script ftp-vuln* <IP>
+
+:: HTTP (80,443,8080)
+nmap -p80,443,8080 --script http-vuln* <IP>
+
+:: SSL/TLS (443)
+nmap -p443 --script ssl-enum-ciphers <IP>
+
+:: RDP (3389)
+nmap -p3389 --script rdp-vuln-ms12-020 <IP>
+
+:: VNC (5900)
+nmap -p5900 --script realvnc-auth-bypass <IP>
 ```
 
-## :LiClipboardList: Port → service quick reference
+## :LiClipboardList: Ports and Services Table
 
 | Port | Service | Note |
 |------|---------|------|
@@ -72,29 +91,33 @@ nmap -p 445 --script "vuln" <TARGET>
 
 > [!tip] Spotting a Windows **Domain Controller**: open **88 (Kerberos) + 389 (LDAP) + 445 (SMB) + 53 (DNS)** together = almost certainly a DC. Pivot to AD enumeration.
 
-## :LiSettings: After the scan — triage order
+## :LiSettings: Tasklist After Scanning
+
 > [!abstract] What to hit first
-> 1. **Version-specific exploits** — `searchsploit` every versioned service.
-> 2. **Web (80/443)** — usually the richest attack surface → [[HTTP and HTTPS (80-443)]].
-> 3. **SMB (445)** — shares/null sessions → [[SMB (139-445)]].
-> 4. **FTP (21)** — anonymous login → [[FTP (21)]].
-> 5. **SNMP (161)** — community strings → [[SNMP (161)]].
+> 1. **Version-specific exploits** - `searchsploit` every versioned service.
+> 2. **Web (80/443)** - usually the richest attack surface → [[HTTP and HTTPS (80-443)]].
+> 3. **SMB (445)** - shares/null sessions → [[SMB (139-445)]].
+> 4. **FTP (21)** - anonymous login → [[FTP (21)]].
+> 5. **SNMP (161)** - community strings → [[SNMP (161)]].
 > 6. Everything else, systematically.
 
-## :LiSearch: searchsploit (local exploit-db)
+## :LiSearch: Using Searchsploit
+
 ```bash
 searchsploit <product> <version>
 
-:: view an exploit
+:: View an exploit
 searchsploit -x <path>
 
-:: copy it to cwd
+:: Copy exploit to current working directory
 searchsploit -m <path>
 
+:: Update database
 searchsploit --update
 ```
 
-## :LiTriangleAlert: Common pitfalls
+## :LiTriangleAlert: Common Pitfalls
+
 > [!bug] "Nothing's open" / filtered
 > - Host may drop pings → add `-Pn` (skip host discovery).
 > - Slow network → lower `--min-rate`, or scan in smaller port ranges.
@@ -104,5 +127,6 @@ searchsploit --update
 > Add `--version-intensity 9`, or banner-grab manually: `nc <TARGET> <port>`, `curl -I`, or protocol-specific tools in the per-service notes.
 
 ## :LiLibrary: References
+
 - Nmap NSE scripts: `https://nmap.org/nsedoc/`
 - searchsploit / Exploit-DB: `https://www.exploit-db.com/searchsploit`

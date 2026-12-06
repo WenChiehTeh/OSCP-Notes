@@ -82,8 +82,7 @@ created: 2026-11-30
 - [ ] **nc.exe** + **nc64.exe** — Windows netcat (in `/usr/share/windows-resources/binaries`, confirm)
 - [ ] **Invoke-ConPtyShell.ps1** — fully interactive Windows PTY. `github.com/antonioCoco/ConPtyShell`
 - [ ] **powercat.ps1** — netcat-style PowerShell shells. `github.com/besimorhino/powercat`
-- [ ] **uploadserver** — the HTTP server with uploads you use: `pipx install uploadserver` (or `pip install --break-system-packages uploadserver`)
-- [ ] **updog** — alternative upload-capable HTTP server: `pipx install updog`
+- [x] **uploadserver** — the HTTP server with uploads you use: `pipx install uploadserver` (or `pip install --break-system-packages uploadserver`)
 
 ### 1g. Wordlists (confirm present / unpacked)
 - [x] **rockyou.txt** — unzip it once: `sudo gzip -d /usr/share/wordlists/rockyou.txt.gz`
