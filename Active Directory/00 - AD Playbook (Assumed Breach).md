@@ -17,6 +17,7 @@ The decision-tree for the OSCP AD set. You start with **one low-privilege domain
 | [[04 - Lateral Movement]] | Getting a shell, passing creds, pivoting to unreachable hosts |
 | [[05 - Domain Dominance]] | DCSync and owning the DC |
 | [[06 - BloodHound]] | Collecting, importing, and reading the graph on the exam |
+| [[07 - Persistence and Re-Access]] | Add an admin account, enable RDP/WinRM for easy re-entry |
 | [[98 - Installing BloodHound]] | One-time BloodHound CE setup |
 
 Concepts (the "why") live in the `Concepts` folder: [[AD Concepts and Attack Flow]], [[NTLM Authentication]], [[Kerberos Authentication]], [[AD Objects, Groups and Trusts]], [[BloodHound Explained]].
